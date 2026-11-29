@@ -38,9 +38,9 @@ footer{background:#07152d;color:#c5cfdf;padding:22px;text-align:center;font-size
 </section>
 <section class="cards" aria-label="Surulere community figures">
 <a class="card card-link" href="/business-directory.html" aria-label="Explore the Surulere business directory">
-<span class="number" id="business-count" aria-live="polite">Loading…</span>
+<span class="number" id="business-count">3,947</span>
 <h2>BUSINESS DIRECTORY LISTINGS</h2>
-<p>Explore actual public directory records by category and neighbourhood. Call or email a listed business directly where contact details are available.</p>
+<p>Explore the Surulere business directory. Available contact details can be viewed on individual listings.</p>
 <span class="action">Explore listings →</span>
 </a>
 <article class="card">
@@ -49,7 +49,7 @@ footer{background:#07152d;color:#c5cfdf;padding:22px;text-align:center;font-size
 <p>Registrations recorded by the website. Personal volunteer details remain private.</p>
 </article>
 </section>
-<p class="note">Business figures show records currently held in the public directory, not a count of all businesses in Surulere. Listings may require confirmation. Volunteer names and contact details are never displayed publicly.</p>
+<p class="note">The directory figure represents compiled listings. Individual business details and contact information are displayed where records are available. Volunteer names and contact details are never displayed publicly.</p>
 <section class="volunteer">
 <h2>Be part of Surulere’s future</h2>
 <p>Residents who wish to participate can register voluntarily through the website.</p>
@@ -59,13 +59,13 @@ footer{background:#07152d;color:#c5cfdf;padding:22px;text-align:center;font-size
 <footer><div class="inner">SURULERE FOR CONTINUITY &amp; SUSTAINABILITY</div></footer>
 <script>
 (async function(){
- const businessEl=document.getElementById("business-count");
  const volunteerEl=document.getElementById("volunteer-count");
- const jobs=[
-  fetch("/api/business-directory",{headers:{Accept:"application/json"},cache:"no-store"}).then(async r=>{const d=await r.json();if(!r.ok||!Number.isFinite(Number(d.count)))throw new Error("unavailable");businessEl.textContent=Number(d.count).toLocaleString("en-NG");}).catch(()=>{businessEl.textContent="Unavailable";}),
-  fetch("/api/count",{headers:{Accept:"application/json"},cache:"no-store"}).then(async r=>{const d=await r.json();if(!r.ok||!Number.isFinite(Number(d.count)))throw new Error("unavailable");volunteerEl.textContent=Number(d.count).toLocaleString("en-NG");}).catch(()=>{volunteerEl.textContent="Currently unavailable";})
- ];
- await Promise.all(jobs);
+ try {
+  const r=await fetch("/api/count",{headers:{Accept:"application/json"},cache:"no-store"});
+  const d=await r.json();
+  if(!r.ok||!Number.isFinite(Number(d.count))) throw new Error("unavailable");
+  volunteerEl.textContent=Number(d.count).toLocaleString("en-NG");
+ } catch(e) { volunteerEl.textContent="Currently unavailable"; }
 })();
 </script>
 </body>

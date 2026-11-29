@@ -18,7 +18,7 @@ h1{color:var(--navy);font-size:clamp(35px,7vw,66px);line-height:1.04;letter-spac
 .card{background:#fff;border:1px solid #e7dfcf;border-radius:24px;padding:34px 24px;text-align:center;box-shadow:0 14px 36px rgba(8,26,56,.06)}
 .card .number{display:block;color:var(--gold);font-size:clamp(48px,8vw,76px);line-height:1.08;font-weight:850;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
 .card h2{color:var(--navy);font-size:17px;letter-spacing:.07em;margin:16px 0 7px}
-.card p{color:var(--muted);font-size:14px;margin:0}
+.card p{color:var(--muted);font-size:14px;margin:0}.card-link{display:block;color:inherit;text-decoration:none;transition:transform .18s,box-shadow .18s}.card-link:hover,.card-link:focus-visible{transform:translateY(-3px);box-shadow:0 18px 42px rgba(8,26,56,.12);outline:3px solid rgba(181,138,58,.35);outline-offset:3px}.card-link .action{display:inline-block;margin-top:18px;color:var(--navy);font-size:13px;font-weight:800}
 .note{max-width:900px;margin:20px auto 0;color:#77705f;font-size:12px;text-align:center}
 .volunteer{max-width:900px;margin:28px auto 0;padding:26px;border-radius:22px;background:var(--navy);color:#fff;text-align:center}
 .volunteer h2{margin:0 0 6px;font-size:22px}.volunteer p{color:#d8e1ef;margin:0 auto 16px;max-width:620px}
@@ -37,18 +37,19 @@ footer{background:#07152d;color:#c5cfdf;padding:22px;text-align:center;font-size
 <p class="intro">A growing picture of the businesses and people contributing to the life, enterprise and future of Surulere.</p>
 </section>
 <section class="cards" aria-label="Surulere community figures">
-<article class="card">
-<span class="number">3,947</span>
+<a class="card card-link" href="/business-directory.html" aria-label="Explore the Surulere business directory">
+<span class="number" id="business-count" aria-live="polite">Loading…</span>
 <h2>BUSINESS DIRECTORY LISTINGS</h2>
-<p>Aggregated listings recorded across business directories covering Surulere.</p>
-</article>
+<p>Explore actual public directory records by category and neighbourhood. Call or email a listed business directly where contact details are available.</p>
+<span class="action">Explore listings →</span>
+</a>
 <article class="card">
 <span class="number" id="volunteer-count" aria-live="polite">Loading…</span>
 <h2>VOLUNTEER REGISTRATIONS</h2>
-<p>Registrations recorded by the website. This figure refreshes automatically.</p>
+<p>Registrations recorded by the website. Personal volunteer details remain private.</p>
 </article>
 </section>
-<p class="note">The directory figure represents aggregated listings and may include duplicate entries. It is not a count of unique residents, voters or supporters. Volunteer information is not displayed publicly.</p>
+<p class="note">Business figures show records currently held in the public directory, not a count of all businesses in Surulere. Listings may require confirmation. Volunteer names and contact details are never displayed publicly.</p>
 <section class="volunteer">
 <h2>Be part of Surulere’s future</h2>
 <p>Residents who wish to participate can register voluntarily through the website.</p>
@@ -58,13 +59,13 @@ footer{background:#07152d;color:#c5cfdf;padding:22px;text-align:center;font-size
 <footer><div class="inner">SURULERE FOR CONTINUITY &amp; SUSTAINABILITY</div></footer>
 <script>
 (async function(){
- const el=document.getElementById("volunteer-count");
- try{
-  const response=await fetch("/api/count",{headers:{Accept:"application/json"},cache:"no-store"});
-  const data=await response.json();
-  if(!response.ok||!Number.isFinite(Number(data.count)))throw new Error("unavailable");
-  el.textContent=Number(data.count).toLocaleString("en-NG");
- }catch(e){el.textContent="Currently unavailable";}
+ const businessEl=document.getElementById("business-count");
+ const volunteerEl=document.getElementById("volunteer-count");
+ const jobs=[
+  fetch("/api/business-directory",{headers:{Accept:"application/json"},cache:"no-store"}).then(async r=>{const d=await r.json();if(!r.ok||!Number.isFinite(Number(d.count)))throw new Error("unavailable");businessEl.textContent=Number(d.count).toLocaleString("en-NG");}).catch(()=>{businessEl.textContent="Unavailable";}),
+  fetch("/api/count",{headers:{Accept:"application/json"},cache:"no-store"}).then(async r=>{const d=await r.json();if(!r.ok||!Number.isFinite(Number(d.count)))throw new Error("unavailable");volunteerEl.textContent=Number(d.count).toLocaleString("en-NG");}).catch(()=>{volunteerEl.textContent="Currently unavailable";})
+ ];
+ await Promise.all(jobs);
 })();
 </script>
 </body>

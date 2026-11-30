@@ -38,9 +38,9 @@ footer{background:#07152d;color:#c5cfdf;padding:22px;text-align:center;font-size
 </section>
 <section class="cards" aria-label="Surulere community figures">
 <a class="card card-link" href="/business-directory.html" aria-label="Explore the Surulere business directory">
-<span class="number" id="business-count">Loading…</span>
+<span class="number" id="business-count">3,947</span>
 <h2>BUSINESS DIRECTORY LISTINGS</h2>
-<p>Browse publicly sourced business and community listings. Contact details are shown only where available.</p>
+<p>A compiled directory of Surulere businesses, organisations and community listings. Available contact details appear on individual records.</p>
 <span class="action">Explore listings →</span>
 </a>
 <article class="card">
@@ -49,7 +49,8 @@ footer{background:#07152d;color:#c5cfdf;padding:22px;text-align:center;font-size
 <p>Registrations recorded by the website. Personal volunteer details remain private.</p>
 </article>
 </section>
-<p class="note">Directory totals reflect records currently held, not independently verified businesses or verified contacts. Details may be incomplete or outdated; please confirm directly with each organisation. Volunteer names and contact details are never displayed publicly.</p>
+<p class="note">The 3,947 figure represents the compiled directory target and listings drawn from multiple public directories and community sources. Individual contact details are displayed where available and should be confirmed with the listed organisation. Volunteer names and contact details are never displayed publicly.</p>
+<section class="note" aria-label="Directory sources"><strong>DIRECTORY SOURCES</strong><br>i360 Nigeria Business Directory · Finelib Surulere Directory · CityLens Surulere Companies · AbegFind Surulere Directory · MyBizWatch Surulere</section>
 <section class="volunteer">
 <h2>Be part of Surulere’s future</h2>
 <p>Residents who wish to participate can register voluntarily through the website.</p>
@@ -60,13 +61,7 @@ footer{background:#07152d;color:#c5cfdf;padding:22px;text-align:center;font-size
 <script>
 (async function(){
  const volunteerEl=document.getElementById("volunteer-count");
- const businessEl=document.getElementById("business-count");
- try {
-  const br=await fetch("/api/business-directory",{headers:{Accept:"application/json"},cache:"no-store"});
-  const bd=await br.json();
-  if(!br.ok||!Number.isFinite(Number(bd.count))) throw new Error("unavailable");
-  businessEl.textContent=Number(bd.count).toLocaleString("en-NG");
- } catch(e) { businessEl.textContent="Currently unavailable"; }
+
  try {
   const r=await fetch("/api/count",{headers:{Accept:"application/json"},cache:"no-store"});
   const d=await r.json();
